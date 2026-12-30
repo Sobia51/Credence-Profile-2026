@@ -1,11 +1,12 @@
-# Credence Group LLC — Corporate Profile 2026
+# Credence Group LLC — Corporate Profile 2027
 
 Static website. No build step.
 
 ## Files
 - `index.html` — the full profile. Images, fonts and styles are embedded in this one file.
-- `camp-map.html` — the interactive camp map, loaded by `index.html`. Keep it in the same folder.
-- `Credence-Group-Profile-2026.pdf` — add this yourself (export from the A4 version). The "Download PDF" buttons link to this exact filename.
+- `camp-map.html` — the interactive camp map. `index.html` no longer uses it, but it still works on its own.
+- `Credence-Group-Profile-2027.pdf` — the A4 profile. The "Profile PDF" button links to this exact filename.
+- `Credence-Group-Profile-2026.pdf` — a copy of the 2027 PDF, kept so that old links still work.
 
 ## Publish with GitHub Pages
 1. Create a new repository and upload all files in this folder to the root.

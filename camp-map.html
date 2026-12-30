@@ -19,24 +19,25 @@ html,body,#map{margin:0;height:100%;background:#e5e3df}
 @keyframes ping{0%{transform:scale(0.4);opacity:0.9}100%{transform:scale(1.6);opacity:0}}
 .lbl{background:#fff!important;color:#202124!important;border:1px solid #dadce0!important;border-radius:8px!important;box-shadow:0 2px 6px rgba(60,64,67,0.3)!important;font-size:13px;font-weight:500;padding:6px 10px!important}
 .lbl:before{display:none}
+.lbl b{display:block;font-weight:600;line-height:1.3}
+.lbl small{display:block;font-size:12px;font-weight:400;line-height:1.35;color:#5f6368}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <script>
 const camps=[
-  {name:'Al Quoz',ll:[25.135,55.235],dir:'right'},
-  {name:'DIP',ll:[24.985,55.165],dir:'bottom'},
-  {name:'Jebel Ali',ll:[25.005,55.105],dir:'top'},
-  {name:'Sonapur',ll:[25.265,55.44],dir:'left'}
+  {name:'Al Quoz',info:'5 camps · 909 rooms',ll:[25.135,55.235],dir:'right'},
+  {name:'Jebel Ali',info:'8 camps · 1,636 rooms',ll:[25.005,55.105],dir:'top'},
+  {name:'Sonapur',info:'11 camps · 2,207 rooms',ll:[25.265,55.44],dir:'left'}
 ];
 const off={right:[12,0],left:[-12,0],top:[0,-12],bottom:[0,12]};
 const map=L.map('map',{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}).addTo(map);
 const icon=L.divIcon({className:'',html:'<div class="pin"><i></i><span></span></div>',iconSize:[18,18],iconAnchor:[9,9]});
-const pts=camps.map(c=>{L.marker(c.ll,{icon}).addTo(map).bindTooltip(c.name,{permanent:true,direction:c.dir,offset:off[c.dir],className:'lbl'});return c.ll;});
+const pts=camps.map(c=>{c.m=L.marker(c.ll,{icon}).addTo(map).bindTooltip(c.info?`<b>${c.name}</b><small>${c.info}</small>`:`<b>${c.name}</b>`,{permanent:true,opacity:1,direction:c.dir,offset:off[c.dir],className:'lbl'});return c.ll;});
 map.setView([25.1,55.25],10);
-function fit(){const el=document.getElementById('map');if(el.clientWidth<50||el.clientHeight<50)return;map.invalidateSize();const p=Math.min(60,el.clientWidth*0.14);map.fitBounds(pts,{paddingTopLeft:[p,p],paddingBottomRight:[p,p+10],maxZoom:12});}
+function fit(){const el=document.getElementById('map');if(el.clientWidth<50||el.clientHeight<50)return;map.invalidateSize();const small=el.clientWidth<500,p=small?24:60;const ja=camps.find(c=>c.dir==='top').m.getTooltip();ja.options.offset=L.point(small?48:0,-12);ja.update();map.fitBounds(pts,{paddingTopLeft:[p,p],paddingBottomRight:[p,p+10],maxZoom:12});}
 new ResizeObserver(fit).observe(document.getElementById('map'));
 window.addEventListener('resize',fit);window.addEventListener('load',fit);
 requestAnimationFrame(fit);setTimeout(fit,300);
